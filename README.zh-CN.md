@@ -7,12 +7,15 @@
 </p>
 
 <p align="center">
+  <a href="https://vintlin.com/prompt-box/"><img src="https://img.shields.io/badge/在线体验-vintlin.com%2Fprompt--box-cb4e2d?style=flat-square" alt="在线体验"></a>
   <img src="https://img.shields.io/badge/status-MVP-cb4e2d?style=flat-square" alt="MVP 状态">
   <img src="https://img.shields.io/badge/react-19-22221f?style=flat-square" alt="React 19">
   <a href="./LICENSE"><img src="https://img.shields.io/badge/license-MIT-22221f?style=flat-square" alt="MIT 开源协议"></a>
 </p>
 
 PromptBox 是一个静态的细线拟物提示词收集箱，用来保存经得起实际工作的提示词。打开卡片即可预览意图、阅读原文、查看来源并复制使用。
+
+**在线体验：** https://vintlin.com/prompt-box/
 
 ## 界面预览
 

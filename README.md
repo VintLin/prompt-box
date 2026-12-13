@@ -7,12 +7,15 @@
 </p>
 
 <p align="center">
+  <a href="https://vintlin.com/prompt-box/"><img src="https://img.shields.io/badge/live_demo-vintlin.com%2Fprompt--box-cb4e2d?style=flat-square" alt="Live Demo"></a>
   <img src="https://img.shields.io/badge/status-MVP-cb4e2d?style=flat-square" alt="MVP status">
   <img src="https://img.shields.io/badge/react-19-22221f?style=flat-square" alt="React 19">
   <a href="./LICENSE"><img src="https://img.shields.io/badge/license-MIT-22221f?style=flat-square" alt="MIT License"></a>
 </p>
 
 PromptBox is a static, tactile archive for prompts that survive contact with real work. Open a card, preview the intent, read the full source, and copy the prompt without leaving the box.
+
+**Live Demo:** https://vintlin.com/prompt-box/
 
 ## Showcase
 
