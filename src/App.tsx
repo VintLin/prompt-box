@@ -1,276 +1,202 @@
-import { useEffect, useMemo, useReducer, useRef, useState } from 'react'
 import {
-  Check,
-  ChevronDown,
-  Clipboard,
-  Github,
-  Moon,
-  Search,
-  Sun,
-  X,
-} from 'lucide-react'
-import {
-  promptCategories,
-  promptTags,
-  prompts,
-  type PromptCard,
-  type PromptCategory,
-} from './data/prompts'
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useReducer,
+  useRef,
+  useState,
+} from 'react'
+import { ChevronLeft, ChevronRight, Github, Moon, PanelLeft, Sun } from 'lucide-react'
+import { prompts } from './data/prompts'
 import { PromptBox3D } from './components/PromptBox3D'
-import { filterPrompts, initialPromptBoxState, promptBoxReducer } from './lib/promptState'
+import { ExtractedPromptCard, type ExtractedCardPhase } from './components/ExtractedPromptCard'
+import { PromptSidebar } from './components/PromptSidebar'
+import { LanguageSelect } from './components/LanguageSelect'
+import { getInitialLocale, UI_MESSAGES, type Locale } from './lib/i18n'
+import {
+  filterPrompts,
+  findCollectionForPrompt,
+  groupPromptsBySource,
+  initialPromptBoxState,
+  promptBoxReducer,
+} from './lib/promptState'
 
 type Theme = 'light' | 'dark'
-
-const CATEGORY_ACCENT: Record<PromptCategory, 'blue' | 'amber' | 'emerald' | 'rose' | 'violet'> = {
-  Repository: 'blue',
-  Evidence: 'emerald',
-  Vocabulary: 'violet',
-  'Personal agent': 'amber',
-  Automation: 'rose',
-}
 
 function getInitialTheme(): Theme {
   if (typeof document === 'undefined') return 'light'
   return document.documentElement.classList.contains('dark') ? 'dark' : 'light'
 }
 
-function CategoryBadge({ category }: { category: PromptCategory }) {
-  const tone = CATEGORY_ACCENT[category]
-  return <span className={`category-badge category-badge--${tone}`}>{category}</span>
-}
-
-function Avatar({ author }: { author: PromptCard['author'] }) {
-  const [imageFailed, setImageFailed] = useState(false)
-
+function prefersReducedMotion(): boolean {
   return (
-    <span className="avatar" aria-hidden="true">
-      {author.avatarUrl && !imageFailed ? (
-        <img src={author.avatarUrl} alt="" onError={() => setImageFailed(true)} />
-      ) : (
-        author.initials
-      )}
-    </span>
-  )
-}
-
-function CopyButton({ prompt }: { prompt: PromptCard }) {
-  const [copied, setCopied] = useState(false)
-
-  useEffect(() => {
-    setCopied(false)
-  }, [prompt.id])
-
-  async function copyPrompt() {
-    try {
-      if (navigator.clipboard?.writeText) {
-        await navigator.clipboard.writeText(prompt.prompt)
-      }
-      setCopied(true)
-      window.setTimeout(() => setCopied(false), 2000)
-    } catch {
-      setCopied(false)
-    }
-  }
-
-  return (
-    <button className="ds-btn-primary" style={{ width: '100%' }} type="button" onClick={copyPrompt}>
-      {copied ? <Check size={15} strokeWidth={1.6} /> : <Clipboard size={15} strokeWidth={1.6} />}
-      <span>{copied ? 'Copied' : 'Copy prompt'}</span>
-    </button>
-  )
-}
-
-function DetailPanel({ prompt, onClose }: { prompt: PromptCard; onClose: () => void }) {
-  return (
-    <article className="ds-frame detail-card" aria-label={`${prompt.title} full prompt`}>
-      <div className="detail-card__topline">
-        <span className="ds-section-label">FILE / {prompt.id}</span>
-        <button
-          className="topbar__icon-btn"
-          type="button"
-          onClick={onClose}
-          aria-label="Close prompt details"
-        >
-          <X size={14} strokeWidth={1.6} />
-        </button>
-      </div>
-
-      <div className="detail-card__row detail-card__header">
-        <div className="detail-card__meta-line">
-          <span className="ds-section-label">{prompt.date}</span>
-          <CategoryBadge category={prompt.category} />
-        </div>
-        <h2 className="detail-card__title">{prompt.title}</h2>
-        <p className="detail-card__summary">{prompt.summary}</p>
-      </div>
-
-      <div className="detail-card__row detail-card__author-row">
-        <a
-          className="author-link"
-          href={prompt.author.profileUrl}
-          target="_blank"
-          rel="noreferrer"
-        >
-          <Avatar author={prompt.author} />
-          <span className="author-link__meta">
-            <span className="author-link__name ds-link ds-link-external">{prompt.author.name}</span>
-            <span className="author-link__handle">{prompt.author.handle}</span>
-          </span>
-        </a>
-        <a
-          className="ds-link ds-link-external"
-          style={{ fontSize: '0.8125rem' }}
-          href={prompt.sourceUrl}
-          target="_blank"
-          rel="noreferrer"
-        >
-          View source
-        </a>
-      </div>
-
-      <div className="detail-card__row">
-        <div className="prompt-content__header">
-          <span className="ds-section-label">Full prompt</span>
-          <span className="ds-section-label">{prompt.prompt.length} chars</span>
-        </div>
-        <pre className="prompt-content__pre">{prompt.prompt}</pre>
-      </div>
-
-      {prompt.translatedPrompt && (
-        <div className="detail-card__row">
-          <details className="translation">
-            <summary>
-              <span>中文说明</span>
-              <ChevronDown size={14} strokeWidth={1.6} />
-            </summary>
-            <p className="translation__body">{prompt.translatedPrompt}</p>
-          </details>
-        </div>
-      )}
-
-      <div className="detail-card__row action-bar">
-        <CopyButton prompt={prompt} />
-        <div className="action-bar__meta">
-          <span className="action-bar__tags">{prompt.tags.map((tag) => `#${tag}`).join('  ')}</span>
-          <button
-            className="ds-btn-ghost action-bar__esc"
-            data-variant="bordered"
-            type="button"
-            onClick={onClose}
-          >
-            Esc
-          </button>
-        </div>
-      </div>
-    </article>
+    typeof window !== 'undefined' &&
+    typeof window.matchMedia === 'function' &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches
   )
 }
 
 function App() {
   const [state, dispatch] = useReducer(promptBoxReducer, initialPromptBoxState)
   const [theme, setTheme] = useState<Theme>(getInitialTheme)
-  const [searchOpen, setSearchOpen] = useState(false)
-  const [showTags, setShowTags] = useState(false)
-  const searchInputRef = useRef<HTMLInputElement>(null)
+  const [locale, setLocale] = useState<Locale>(getInitialLocale)
+  const [cardPhase, setCardPhase] = useState<ExtractedCardPhase>('open')
+  const t = UI_MESSAGES[locale]
+  const shelfRef = useRef<HTMLDivElement>(null)
+  const boxItemRefs = useRef<Record<string, HTMLDivElement | null>>({})
+  const pendingBoxFlipRef = useRef<{ boxId: string; rect: DOMRect } | null>(null)
+  const pullTimerRef = useRef<number>(0)
+  const shelfScrollingRef = useRef(false)
+  const shelfScrollTimerRef = useRef<number>(0)
 
-  const visiblePrompts = useMemo(() => filterPrompts(prompts, state.filters), [state.filters])
-  const selectedPrompt = prompts.find((prompt) => prompt.id === state.selectedId) ?? null
-
-  const hasActiveFilter =
-    state.filters.query.trim().length > 0 ||
-    state.filters.category !== 'All' ||
-    state.filters.tag !== 'All'
-
-  // When a card is expanded, search & filter panel lives directly above the detail panel (right column).
-  // In default 3D-only view, it only appears when explicitly toggled or actively filtering.
-  const showStandaloneFilter = !selectedPrompt && (searchOpen || hasActiveFilter)
-
-  const filterPanelNode = (
-    <section className="ds-frame filter-panel" aria-label="Prompt filters">
-      <div className="filter-panel__row">
-        <div className="search-wrap">
-          <Search size={15} strokeWidth={1.6} className="search-wrap__icon" aria-hidden="true" />
-          <input
-            ref={searchInputRef}
-            className="ds-input search-wrap__input"
-            value={state.filters.query}
-            onChange={(event) => dispatch({ type: 'set-query', query: event.target.value })}
-            placeholder="Search title, prompt text, or tag..."
-            aria-label="Search prompts"
-          />
-          <span className="search-wrap__kbd" aria-hidden="true">⌘K</span>
-        </div>
-        <button
-          type="button"
-          className="ds-btn-ghost"
-          data-variant="bordered"
-          onClick={() => setShowTags((open) => !open)}
-          aria-expanded={showTags}
-        >
-          Tags
-        </button>
-        {hasActiveFilter && (
-          <button
-            type="button"
-            className="ds-btn-ghost"
-            onClick={() => {
-              dispatch({ type: 'set-query', query: '' })
-              dispatch({ type: 'set-category', category: 'All' })
-              dispatch({ type: 'set-tag', tag: 'All' })
-            }}
-          >
-            Clear
-          </button>
-        )}
-      </div>
-
-      <div className="filter-panel__row">
-        <span className="ds-section-label filter-row-label">Group</span>
-        <div className="filter-choices" role="radiogroup" aria-label="Category filter">
-          {promptCategories.map((category) => {
-            const selected = state.filters.category === category
-            return (
-              <label key={category} className="ds-choice" data-selected={selected}>
-                <input
-                  type="radio"
-                  name="category"
-                  value={category}
-                  checked={selected}
-                  onChange={() => dispatch({ type: 'set-category', category })}
-                  className="sr-only"
-                />
-                <span>{category}</span>
-              </label>
-            )
-          })}
-        </div>
-      </div>
-
-      {showTags && (
-        <div className="filter-panel__row">
-          <span className="ds-section-label filter-row-label">Tag</span>
-          <div className="filter-choices" role="radiogroup" aria-label="Tag filter">
-            {promptTags.map((tag) => {
-              const selected = state.filters.tag === tag
-              return (
-                <label key={tag} className="ds-choice" data-selected={selected}>
-                  <input
-                    type="radio"
-                    name="tag"
-                    value={tag}
-                    checked={selected}
-                    onChange={() => dispatch({ type: 'set-tag', tag })}
-                    className="sr-only"
-                  />
-                  <span>{tag === 'All' ? 'All' : `#${tag}`}</span>
-                </label>
-              )
-            })}
-          </div>
-        </div>
-      )}
-    </section>
+  const collections = useMemo(() => groupPromptsBySource(prompts), [])
+  const orderedPrompts = useMemo(() => collections.flatMap((col) => col.prompts), [collections])
+  const sidebarPrompts = useMemo(
+    () => filterPrompts(orderedPrompts, state.filters),
+    [orderedPrompts, state.filters],
   )
+
+  const selectedPrompt = useMemo(
+    () => prompts.find((prompt) => prompt.id === state.selectedId) ?? null,
+    [state.selectedId],
+  )
+  const selectedCollection = useMemo(
+    () => findCollectionForPrompt(collections, state.selectedId),
+    [collections, state.selectedId],
+  )
+  const selectedCardIndex = useMemo(() => {
+    if (!selectedPrompt || !selectedCollection) return 0
+    const idx = selectedCollection.prompts.findIndex((p) => p.id === selectedPrompt.id)
+    return idx >= 0 ? idx : 0
+  }, [selectedPrompt, selectedCollection])
+
+  const isExpanded = Boolean(selectedPrompt && selectedCollection)
+  const focusedBoxId = state.activeBoxId ?? state.hoveredBoxId
+
+  useEffect(() => {
+    return () => {
+      if (pullTimerRef.current) window.clearTimeout(pullTimerRef.current)
+      if (shelfScrollTimerRef.current) window.clearTimeout(shelfScrollTimerRef.current)
+    }
+  }, [])
+
+  const captureBoxRect = useCallback((boxId: string | null) => {
+    if (!boxId) return
+    const el = boxItemRefs.current[boxId]
+    if (!el) return
+    const rect = el.getBoundingClientRect()
+    if (rect.width > 0) {
+      pendingBoxFlipRef.current = { boxId, rect }
+    }
+  }, [])
+
+  // Smooth GPU FLIP glide for the 3D box between centered shelf <-> left expanded column
+  useLayoutEffect(() => {
+    const pending = pendingBoxFlipRef.current
+    if (!pending) return
+    pendingBoxFlipRef.current = null
+
+    if (prefersReducedMotion()) return
+    const el = boxItemRefs.current[pending.boxId]
+    if (!el || typeof el.animate !== 'function') return
+
+    const nextRect = el.getBoundingClientRect()
+    if (nextRect.width <= 0) return
+
+    const dx = pending.rect.left - nextRect.left
+    const dy = pending.rect.top - nextRect.top
+    if (Math.abs(dx) < 1 && Math.abs(dy) < 1) return
+
+    el.animate(
+      [
+        { transform: `translate(${dx}px, ${dy}px)` },
+        { transform: 'translate(0px, 0px)' },
+      ],
+      {
+        duration: 360,
+        easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+    )
+  }, [isExpanded])
+
+  const getSlotRect = useCallback((): DOMRect | null => {
+    if (!state.selectedId || !selectedCollection) return null
+    const boxEl = boxItemRefs.current[selectedCollection.id]
+    if (!boxEl) return null
+    const cardEl = boxEl.querySelector(`[data-card-id="${state.selectedId}"]`)
+    if (!cardEl) return null
+    return cardEl.getBoundingClientRect()
+  }, [state.selectedId, selectedCollection])
+
+  const startPullOut = useCallback((boxId: string, cardId: string, viaSidebar: boolean) => {
+    if (pullTimerRef.current) {
+      window.clearTimeout(pullTimerRef.current)
+      pullTimerRef.current = 0
+    }
+
+    // Capture current box rect before layout switches from centered -> left column
+    if (!state.selectedId) {
+      captureBoxRect(boxId)
+    }
+
+    const boxEl = boxItemRefs.current[boxId]
+    const cardEl = boxEl?.querySelector(`[data-card-id="${cardId}"]`)
+    const canAnimatePull =
+      Boolean(cardEl && cardEl.getBoundingClientRect().width > 0) &&
+      typeof Element !== 'undefined' &&
+      typeof Element.prototype.animate === 'function' &&
+      !prefersReducedMotion()
+
+    if (viaSidebar) {
+      dispatch({ type: 'locate', id: cardId, boxId })
+    } else {
+      dispatch({ type: 'select', id: cardId, boxId })
+    }
+
+    if (canAnimatePull) {
+      setCardPhase('pulling')
+      pullTimerRef.current = window.setTimeout(() => {
+        setCardPhase('open')
+        pullTimerRef.current = 0
+      }, 135)
+    } else {
+      setCardPhase('open')
+    }
+  }, [state.selectedId, captureBoxRect])
+
+  const requestClose = useCallback(() => {
+    if (!state.selectedId || cardPhase === 'returning') return
+    if (pullTimerRef.current) {
+      window.clearTimeout(pullTimerRef.current)
+      pullTimerRef.current = 0
+    }
+    setCardPhase('returning')
+  }, [state.selectedId, cardPhase])
+
+  const handleReturnComplete = useCallback(() => {
+    if (selectedCollection) {
+      captureBoxRect(selectedCollection.id)
+    }
+    dispatch({ type: 'close' })
+    setCardPhase('open')
+  }, [selectedCollection, captureBoxRect])
+
+  function handleLocaleChange(next: Locale) {
+    setLocale(next)
+    if (typeof document !== 'undefined') {
+      document.documentElement.lang = next
+    }
+    try {
+      localStorage.setItem('promptbox:locale', next)
+    } catch {}
+  }
+
+  useEffect(() => {
+    if (typeof document !== 'undefined') {
+      document.documentElement.lang = locale
+    }
+  }, [locale])
 
   function toggleTheme() {
     const next: Theme = theme === 'dark' ? 'light' : 'dark'
@@ -285,65 +211,112 @@ function App() {
   useEffect(() => {
     function handleKeyDown(event: KeyboardEvent) {
       if (event.key === 'Escape') {
-        if (state.selectedId !== null) {
-          dispatch({ type: 'close' })
-        } else if (searchOpen) {
-          setSearchOpen(false)
+        if (state.sidebarOpen) {
+          dispatch({ type: 'set-sidebar', open: false })
+        } else if (state.selectedId !== null) {
+          requestClose()
+        } else if (state.activeBoxId !== null) {
+          dispatch({ type: 'activate-box', boxId: null })
         }
       } else if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
         event.preventDefault()
-        setSearchOpen(true)
-        window.requestAnimationFrame(() => searchInputRef.current?.focus())
+        dispatch({ type: 'set-sidebar', open: true })
       }
     }
 
     window.addEventListener('keydown', handleKeyDown)
     return () => window.removeEventListener('keydown', handleKeyDown)
-  }, [state.selectedId, searchOpen])
+  }, [state.sidebarOpen, state.selectedId, state.activeBoxId, requestClose])
 
   function handleBackdropClick(event: React.MouseEvent<HTMLElement>) {
-    if (event.target === event.currentTarget && state.selectedId !== null) {
-      dispatch({ type: 'close' })
+    if (event.target !== event.currentTarget) return
+    if (state.selectedId !== null) {
+      requestClose()
+    } else if (state.activeBoxId !== null) {
+      dispatch({ type: 'activate-box', boxId: null })
     }
   }
+
+  function handleLocatePrompt(promptId: string) {
+    const col = findCollectionForPrompt(collections, promptId)
+    if (!col) return
+    startPullOut(col.id, promptId, true)
+  }
+
+  function scrollShelf(dir: -1 | 1) {
+    const el = shelfRef.current
+    if (!el) return
+    el.scrollBy({ left: dir * 360, behavior: 'smooth' })
+  }
+
+  function handleShelfScroll() {
+    shelfScrollingRef.current = true
+    if (shelfScrollTimerRef.current) window.clearTimeout(shelfScrollTimerRef.current)
+    shelfScrollTimerRef.current = window.setTimeout(() => {
+      shelfScrollingRef.current = false
+      shelfScrollTimerRef.current = 0
+    }, 180)
+  }
+
+  function handleBoxHover(boxId: string | null) {
+    if (boxId !== null && shelfScrollingRef.current) return
+    dispatch({ type: 'hover-box', boxId })
+  }
+
+  function handleWorkspaceWheel(event: React.WheelEvent<HTMLElement>) {
+    if (isExpanded || focusedBoxId) return
+    const el = shelfRef.current
+    if (!el || el.scrollWidth <= el.clientWidth) return
+
+    const insideShelf = el.contains(event.target as Node)
+    const isHorizontalGesture = Math.abs(event.deltaX) >= Math.abs(event.deltaY)
+
+    // Let native browser momentum scroll handle horizontal gestures already inside the shelf
+    if (insideShelf && isHorizontalGesture) return
+
+    const delta = isHorizontalGesture ? event.deltaX : event.deltaY
+    if (Math.abs(delta) < 1) return
+    el.scrollLeft += delta
+  }
+
+  const pullingCardId = cardPhase === 'pulling' ? state.selectedId : null
+  const extractedCardId = cardPhase === 'open' ? state.selectedId : null
 
   return (
     <div className="app-root" onClick={handleBackdropClick}>
       <header className="topbar">
         <div className="topbar__inner">
-          <nav aria-label="Breadcrumb" className="topbar__nav">
-            <a href="https://vintlin.com/" className="topbar__parent">
-              vintlin.com
-            </a>
-            <span aria-hidden="true" className="topbar__slash">/</span>
-            <a href="./" className="topbar__app">
-              PromptBox
-            </a>
-          </nav>
+          <div className="topbar__left">
+            <button
+              type="button"
+              onClick={() => dispatch({ type: 'toggle-sidebar' })}
+              aria-label={state.sidebarOpen ? t.closeDirectory : t.openDirectory}
+              aria-expanded={state.sidebarOpen}
+              className={`topbar__icon-btn ${state.sidebarOpen ? 'topbar__icon-btn--active' : ''}`}
+            >
+              <PanelLeft size={14} strokeWidth={1.6} />
+            </button>
+
+            <nav aria-label="Breadcrumb" className="topbar__nav">
+              <a href="https://vintlin.com/" className="topbar__parent">
+                vintlin.com
+              </a>
+              <span aria-hidden="true" className="topbar__slash">
+                /
+              </span>
+              <a href="./" className="topbar__app">
+                PromptBox
+              </a>
+            </nav>
+          </div>
 
           <div className="topbar__actions">
-            {!selectedPrompt && (
-              <button
-                type="button"
-                onClick={() => {
-                  setSearchOpen((open) => {
-                    const next = !open
-                    if (next) window.requestAnimationFrame(() => searchInputRef.current?.focus())
-                    return next
-                  })
-                }}
-                aria-label={searchOpen ? 'Hide search and filters' : 'Show search and filters'}
-                aria-expanded={showStandaloneFilter}
-                className={`topbar__icon-btn ${searchOpen || hasActiveFilter ? 'topbar__icon-btn--active' : ''}`}
-              >
-                <Search size={14} strokeWidth={1.5} />
-              </button>
-            )}
+            <LanguageSelect locale={locale} onChange={handleLocaleChange} />
             <a
               href="https://github.com/VintLin/prompt-box"
               target="_blank"
               rel="noreferrer"
-              aria-label="GitHub repository"
+              aria-label={t.githubRepo}
               className="topbar__icon-btn"
             >
               <Github size={14} strokeWidth={1.5} />
@@ -351,7 +324,7 @@ function App() {
             <button
               type="button"
               onClick={toggleTheme}
-              aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
+              aria-label={theme === 'dark' ? t.switchToLight : t.switchToDark}
               className="topbar__icon-btn"
             >
               {theme === 'dark' ? (
@@ -364,32 +337,111 @@ function App() {
         </div>
       </header>
 
-      <main
-        className={`workspace ${!selectedPrompt && !showStandaloneFilter ? 'workspace--centered' : ''}`}
-        onClick={handleBackdropClick}
-      >
-        {showStandaloneFilter && <div className="standalone-filter">{filterPanelNode}</div>}
+      {/* Floating left directory sidebar (overlay — never squeezes main stage) */}
+      <PromptSidebar
+        open={state.sidebarOpen}
+        locale={locale}
+        query={state.filters.query}
+        prompts={sidebarPrompts}
+        totalCount={prompts.length}
+        selectedId={state.selectedId}
+        onQueryChange={(query) => dispatch({ type: 'set-query', query })}
+        onLocate={handleLocatePrompt}
+        onClose={() => dispatch({ type: 'set-sidebar', open: false })}
+      />
 
+      <main
+        className={`workspace ${isExpanded ? 'workspace--expanded' : 'workspace--centered'}`}
+        onClick={handleBackdropClick}
+        onWheel={handleWorkspaceWheel}
+      >
         <section
-          className={`collection-stage ${selectedPrompt ? 'collection-stage--expanded' : ''}`}
-          aria-label="Prompt collection box"
+          className={`collection-stage ${isExpanded ? 'collection-stage--expanded' : ''}`}
+          aria-label={t.promptCollectionBox}
           onClick={handleBackdropClick}
         >
-          <div className="collection-box-wrap">
-            <PromptBox3D
-              prompts={visiblePrompts}
-              totalCount={prompts.length}
-              hoveredId={state.hoveredId}
-              selectedId={state.selectedId}
-              onHover={(id) => dispatch({ type: 'hover', id })}
-              onSelect={(id) => dispatch({ type: 'select', id })}
-            />
+          {/* Single continuously mounted archive shelf so PromptBox3D never remounts */}
+          <div
+            className={`box-shelf-wrap ${isExpanded ? 'box-shelf-wrap--expanded' : ''}`}
+            onClick={handleBackdropClick}
+          >
+            {collections.length > 1 && !focusedBoxId && !isExpanded && (
+              <button
+                type="button"
+                className="topbar__icon-btn box-shelf__arrow box-shelf__arrow--left"
+                onClick={() => scrollShelf(-1)}
+                aria-label={t.scrollBoxesLeft}
+              >
+                <ChevronLeft size={14} strokeWidth={1.6} />
+              </button>
+            )}
+
+            <div
+              ref={shelfRef}
+              className={`box-shelf ${isExpanded ? 'box-shelf--expanded' : ''}`}
+              role="region"
+              aria-label={t.archiveBoxShelf}
+              onScroll={handleShelfScroll}
+              onClick={handleBackdropClick}
+            >
+              {collections.map((collection) => {
+                const isSelectedBox = selectedCollection?.id === collection.id
+                const isFocused = isExpanded ? isSelectedBox : focusedBoxId === collection.id
+                const isHidden = isExpanded ? !isSelectedBox : focusedBoxId !== null && !isFocused
+
+                return (
+                  <div
+                    key={collection.id}
+                    ref={(node) => {
+                      boxItemRefs.current[collection.id] = node
+                    }}
+                    className={`box-shelf__item ${isFocused ? 'box-shelf__item--focused' : ''} ${isExpanded && !isSelectedBox ? 'box-shelf__item--collapsed' : ''}`}
+                  >
+                    <PromptBox3D
+                      collectionId={collection.id}
+                      boxTitle={collection.title}
+                      boxSubtitle={collection.subtitle}
+                      prompts={collection.prompts}
+                      locale={locale}
+                      isAngled={isFocused}
+                      isHidden={isHidden}
+                      hoveredId={isFocused ? state.hoveredId : null}
+                      selectedId={isSelectedBox ? state.selectedId : null}
+                      pullingCardId={isSelectedBox ? pullingCardId : null}
+                      extractedCardId={isSelectedBox ? extractedCardId : null}
+                      onBoxHover={handleBoxHover}
+                      onBoxActivate={(boxId) => dispatch({ type: 'activate-box', boxId })}
+                      onHover={(id) => dispatch({ type: 'hover', id })}
+                      onSelect={(id) => startPullOut(collection.id, id, false)}
+                    />
+                  </div>
+                )
+              })}
+            </div>
+
+            {collections.length > 1 && !focusedBoxId && !isExpanded && (
+              <button
+                type="button"
+                className="topbar__icon-btn box-shelf__arrow box-shelf__arrow--right"
+                onClick={() => scrollShelf(1)}
+                aria-label={t.scrollBoxesRight}
+              >
+                <ChevronRight size={14} strokeWidth={1.6} />
+              </button>
+            )}
           </div>
 
-          {selectedPrompt && (
+          {selectedPrompt && selectedCollection && (
             <div className="detail-column">
-              {filterPanelNode}
-              <DetailPanel prompt={selectedPrompt} onClose={() => dispatch({ type: 'close' })} />
+              <ExtractedPromptCard
+                prompt={selectedPrompt}
+                cardIndex={selectedCardIndex}
+                locale={locale}
+                phase={cardPhase}
+                getSlotRect={getSlotRect}
+                onClose={requestClose}
+                onReturnComplete={handleReturnComplete}
+              />
             </div>
           )}
         </section>
