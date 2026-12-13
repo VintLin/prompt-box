@@ -1,26 +1,231 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="280" viewBox="0 0 960 280" role="img" aria-labelledby="title desc">
-  <title id="title">PromptBox tactile prompt archive</title>
-  <desc id="desc">An indexed card file box with layered prompt cards and a bright orange registration mark.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 340" width="960" height="340" role="img" aria-labelledby="svg-title svg-desc">
+  <title id="svg-title">PromptBox: Tactile 3D Hairline Prompt Archive</title>
+  <desc id="svg-desc">A tactile 3D hairline prompt archive box with layered index cards, hover pull-out card, source link, and one-click copy workflow.</desc>
+  <defs>
+    <pattern id="dot-grid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="0.85" fill="var(--grid-dot)" />
+    </pattern>
+    <filter id="tactile-shadow" x="-6%" y="-6%" width="112%" height="118%">
+      <feDropShadow dx="0" dy="1" stdDeviation="2" flood-color="#09090B" flood-opacity="0.05" />
+    </filter>
+    <marker id="arrow-neutral" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--connector)" />
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--blue-stroke)" />
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--amber-stroke)" />
+    </marker>
+    <marker id="arrow-emerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--emerald-stroke)" />
+    </marker>
+    <marker id="arrow-rose" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--rose-stroke)" />
+    </marker>
+    <marker id="arrow-violet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--violet-stroke)" />
+    </marker>
+  </defs>
   <style>
-    :root { --canvas:#FFFFFF; --ink:#09090B; --surface:#F4F4F2; --muted:#71717A; --accent:#1D4ED8; }
-    @media (prefers-color-scheme: dark) { :root { --canvas:#050505; --ink:#F4F4F5; --surface:#18181B; --muted:#A1A1AA; --accent:#93C5FD; } }
-    .mono { font: 400 12px ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .08em; text-transform: uppercase; }
-    .title { font: 500 40px ui-sans-serif, system-ui, sans-serif; letter-spacing: -.03em; }
+    :root {
+      /* @generated:core-tokens:light:start */
+      --canvas: #FFFFFF; --canvas-border: rgba(9, 9, 11, 0.09);
+      --surface: #FFFFFF; --surface-subtle: #F4F4F2; --surface-muted: #ECECE8;
+      --grid-dot: rgba(24, 24, 27, 0.075); --bevel-top: rgba(255, 255, 255, 0.65);
+      --ink: #09090B; --body: #5C5C66; --muted: #71717A; --subtle: #A1A1AA;
+      --marker: #FFD43B; --marker-ink: #09090B;
+      --border: rgba(9, 9, 11, 0.09); --border-strong: rgba(9, 9, 11, 0.17); --connector: #5C5C66;
+      --hl-hi: #232327; --hl-edge: #A4A4AC; --hl-mid: #C3C3C9; --hl-lo: #E0E0E4; --hl-plate: #FFFFFF;
+      --blue-fill: #EFF6FF; --blue-strong: #DBEAFE; --blue-stroke: #60A5FA; --blue-solid: #2563EB; --blue-text: #1D4ED8;
+      --amber-fill: #FFFBEB; --amber-strong: #FEF3C7; --amber-stroke: #F59E0B; --amber-solid: #D97706; --amber-text: #B45309;
+      --emerald-fill: #ECFDF5; --emerald-strong: #D1FAE5; --emerald-stroke: #34D399; --emerald-solid: #059669; --emerald-text: #047857;
+      --rose-fill: #FFF1F2; --rose-strong: #FFE4E6; --rose-stroke: #FB7185; --rose-solid: #E11D48; --rose-text: #BE123C;
+      --violet-fill: #F5F3FF; --violet-strong: #EDE9FE; --violet-stroke: #A78BFA; --violet-solid: #7C3AED; --violet-text: #6D28D9;
+      --on-solid: #FFFFFF;
+      /* @generated:core-tokens:light:end */
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        /* @generated:core-tokens:dark:start */
+        --canvas: #050505; --canvas-border: rgba(255, 255, 255, 0.09);
+        --surface: #111113; --surface-subtle: #18181B; --surface-muted: #232329;
+        --grid-dot: rgba(255, 255, 255, 0.08); --bevel-top: rgba(255, 255, 255, 0.06);
+        --ink: #F4F4F5; --body: #A1A1AA; --muted: #71717A; --subtle: #52525B;
+        --marker: #FFD43B; --marker-ink: #18181B;
+        --border: rgba(255, 255, 255, 0.09); --border-strong: rgba(255, 255, 255, 0.18); --connector: #A1A1AA;
+        --hl-hi: #D0D6E0; --hl-edge: #5B5D64; --hl-mid: #3E3E44; --hl-lo: #29292D; --hl-plate: #111113;
+        --blue-fill: rgba(96, 165, 250, 0.16); --blue-strong: rgba(96, 165, 250, 0.24); --blue-stroke: #60A5FA; --blue-solid: #3B82F6; --blue-text: #93C5FD;
+        --amber-fill: rgba(251, 146, 60, 0.16); --amber-strong: rgba(251, 146, 60, 0.24); --amber-stroke: #FB923C; --amber-solid: #F97316; --amber-text: #FDBA74;
+        --emerald-fill: rgba(52, 211, 153, 0.15); --emerald-strong: rgba(52, 211, 153, 0.23); --emerald-stroke: #34D399; --emerald-solid: #10B981; --emerald-text: #6EE7B7;
+        --rose-fill: rgba(251, 113, 133, 0.16); --rose-strong: rgba(251, 113, 133, 0.24); --rose-stroke: #FB7185; --rose-solid: #F43F5E; --rose-text: #FDA4AF;
+        --violet-fill: rgba(167, 139, 250, 0.16); --violet-strong: rgba(167, 139, 250, 0.24); --violet-stroke: #A78BFA; --violet-solid: #8B5CF6; --violet-text: #C4B5FD;
+        /* @generated:core-tokens:dark:end */
+      }
+    }
+    svg[data-theme="dark"] {
+      /* @generated:core-tokens:dark:start */
+      --canvas: #050505; --canvas-border: rgba(255, 255, 255, 0.09);
+      --surface: #111113; --surface-subtle: #18181B; --surface-muted: #232329;
+      --grid-dot: rgba(255, 255, 255, 0.08); --bevel-top: rgba(255, 255, 255, 0.06);
+      --ink: #F4F4F5; --body: #A1A1AA; --muted: #71717A; --subtle: #52525B;
+      --marker: #FFD43B; --marker-ink: #18181B;
+      --border: rgba(255, 255, 255, 0.09); --border-strong: rgba(255, 255, 255, 0.18); --connector: #A1A1AA;
+      --hl-hi: #D0D6E0; --hl-edge: #5B5D64; --hl-mid: #3E3E44; --hl-lo: #29292D; --hl-plate: #111113;
+      --blue-fill: rgba(96, 165, 250, 0.16); --blue-strong: rgba(96, 165, 250, 0.24); --blue-stroke: #60A5FA; --blue-solid: #3B82F6; --blue-text: #93C5FD;
+      --amber-fill: rgba(251, 146, 60, 0.16); --amber-strong: rgba(251, 146, 60, 0.24); --amber-stroke: #FB923C; --amber-solid: #F97316; --amber-text: #FDBA74;
+      --emerald-fill: rgba(52, 211, 153, 0.15); --emerald-strong: rgba(52, 211, 153, 0.23); --emerald-stroke: #34D399; --emerald-solid: #10B981; --emerald-text: #6EE7B7;
+      --rose-fill: rgba(251, 113, 133, 0.16); --rose-strong: rgba(251, 113, 133, 0.24); --rose-stroke: #FB7185; --rose-solid: #F43F5E; --rose-text: #FDA4AF;
+      --violet-fill: rgba(167, 139, 250, 0.16); --violet-strong: rgba(167, 139, 250, 0.24); --violet-stroke: #A78BFA; --violet-solid: #8B5CF6; --violet-text: #C4B5FD;
+      /* @generated:core-tokens:dark:end */
+    }
+    svg, text { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; font-synthesis: none; }
+    text { font-family: "Inter Variable", Inter, -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; font-weight: 400; }
+    .t-display { font-size: 24px; font-weight: 500; letter-spacing: -0.02em; fill: var(--ink); }
+    .t-title { font-size: 17px; font-weight: 500; letter-spacing: -0.01em; fill: var(--ink); }
+    .t-heading { font-size: 14px; font-weight: 500; letter-spacing: -0.01em; fill: var(--ink); }
+    .t-body { font-size: 13px; font-weight: 400; fill: var(--body); }
+    .t-sub { font-size: 12.5px; font-weight: 400; fill: var(--muted); }
+    .t-pill { font-size: 12.5px; font-weight: 500; fill: var(--on-solid); }
+    .t-tag { font-size: 11px; font-weight: 500; letter-spacing: 0.01em; fill: var(--body); }
+    .t-mono { font-family: "DM Mono", ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, monospace; font-size: 12.5px; font-weight: 400; letter-spacing: 0.02em; fill: var(--muted); }
+    .t-mono-ink { font-family: "DM Mono", ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, monospace; font-size: 12.5px; font-weight: 400; letter-spacing: 0.02em; fill: var(--ink); }
+    .t-mono-tag { font-family: "DM Mono", ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, monospace; font-size: 11px; font-weight: 400; letter-spacing: 0.02em; fill: var(--muted); }
+    .t-mono-lg { font-family: "DM Mono", ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, monospace; font-size: 15px; font-weight: 400; fill: var(--ink); }
+    .t-marker { font-size: 13px; font-weight: 400; fill: var(--marker-ink); }
+    /* 1:1 vintlin.com .ds-marker two-pass hand-drawn highlighter stroke */
+    .ds-marker-path { fill: none; stroke: var(--marker); }
+    .c-ink { fill: var(--ink); } .c-body { fill: var(--body); } .c-muted { fill: var(--muted); }
+    .c-blue { fill: var(--blue-text); } .c-amber { fill: var(--amber-text); } .c-emerald { fill: var(--emerald-text); } .c-rose { fill: var(--rose-text); } .c-violet { fill: var(--violet-text); }
+    .card { fill: var(--surface); stroke: var(--border-strong); stroke-width: 1; filter: url(#tactile-shadow); }
+    .card-subtle { fill: var(--surface-subtle); stroke: var(--border); stroke-width: 1; }
+    .conn { fill: none; stroke: var(--connector); stroke-width: 1.15; stroke-linecap: round; stroke-linejoin: round; }
+    .conn-dash { fill: none; stroke: var(--connector); stroke-width: 1.15; stroke-dasharray: 5 4; stroke-linecap: round; stroke-linejoin: round; }
+    .chevron { fill: none; stroke: var(--connector); stroke-width: 1.35; stroke-linecap: round; stroke-linejoin: round; }
+    .hl-hi { fill: none; stroke: var(--hl-hi); stroke-width: 1.15; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+    .hl-edge { fill: none; stroke: var(--hl-edge); stroke-width: 0.9; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+    .hl-mid { fill: none; stroke: var(--hl-mid); stroke-width: 0.9; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+    .hl-lo { fill: none; stroke: var(--hl-lo); stroke-width: 0.9; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+    .hl-plate { fill: var(--hl-plate); stroke: var(--hl-edge); stroke-width: 0.9; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+    /* 1:1 @lucasmarkes/hairline 3D isometric classes */
+    .hl-sil { fill: var(--hl-plate); stroke: var(--hl-edge); stroke-width: 0.9; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+    .hl-hi-plate { fill: var(--hl-plate); stroke: var(--hl-hi); stroke-width: 0.9; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+    .hl-lo-plate { fill: var(--hl-plate); stroke: var(--hl-lo); stroke-width: 0.9; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+    .hl-crease { fill: none; stroke: var(--hl-mid); stroke-width: 0.9; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+    .hl-edge-line { fill: none; stroke: var(--hl-edge); stroke-width: 0.9; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+    .hl-hi-line { fill: none; stroke: var(--hl-hi); stroke-width: 0.9; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+    .hl-lo-line { fill: none; stroke: var(--hl-lo); stroke-width: 0.9; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
   </style>
-  <rect width="960" height="280" rx="14" fill="var(--canvas)"/>
-  <path d="M0 42H960M0 84H960M0 126H960M0 168H960M0 210H960M0 252H960" stroke="var(--ink)" stroke-opacity=".06"/>
-  <path d="M64 70H320" stroke="var(--accent)" stroke-width="2"/>
-  <text x="64" y="56" class="mono" fill="var(--muted)">INDEX / PROMPTS / 001</text>
-  <text x="64" y="128" class="title" fill="var(--ink)">Keep the prompts</text>
-  <text x="64" y="182" class="title" fill="var(--accent)">that hold up.</text>
-  <g transform="translate(620 26)">
-    <path d="M18 18H224V180H18z" fill="var(--surface)" stroke="var(--ink)"/>
-    <path d="M28 30H214V42H28z" fill="var(--surface)" stroke="var(--ink)"/>
-    <path d="M50 92H222V204H50z" fill="var(--surface)" stroke="var(--ink)"/>
-    <path d="M73 69H246V181H73z" fill="var(--canvas)" stroke="var(--ink)"/>
-    <path d="M98 48H271V160H98z" fill="var(--canvas)" stroke="var(--ink)"/>
-    <path d="M118 78H232M118 94H220M118 110H198" stroke="var(--muted)"/>
-    <path d="M50 166H222" stroke="var(--accent)" stroke-width="2"/>
+  <rect x="0.5" y="0.5" width="959" height="339" rx="14" fill="var(--canvas)" stroke="var(--canvas-border)" stroke-width="1" />
+  <rect x="1" y="1" width="958" height="338" rx="13.5" fill="url(#dot-grid)" />
+
+  <g>
+    <!-- Borderless macaron eyebrow pill -->
+    <rect x="48" y="44" width="252" height="26" rx="13" fill="var(--blue-fill)" stroke="none" />
+    <text x="174" y="61" text-anchor="middle" class="t-mono-tag c-blue">TACTILE ARCHIVE · INDEX CARDS</text>
+
+    <!-- Editorial display title & concise 2-line value hook -->
+    <text x="48" y="110" class="t-display">PromptBox</text>
+    <text x="48" y="138" class="t-body">Keep the prompts that survive real work.</text>
+    <text x="48" y="159" class="t-sub">Pull a card, trace the source, copy in one click.</text>
+
+    <!-- 3 Borderless macaron feature pills (fill-only, identical height & rhythm) -->
+    <rect x="48" y="186" width="132" height="30" rx="15" fill="var(--blue-fill)" stroke="none" />
+    <text x="114" y="205" text-anchor="middle" class="t-tag c-blue">3D Index Cards</text>
+
+    <rect x="190" y="186" width="118" height="30" rx="15" fill="var(--emerald-fill)" stroke="none" />
+    <text x="249" y="205" text-anchor="middle" class="t-tag c-emerald">Source Links</text>
+
+    <rect x="318" y="186" width="136" height="30" rx="15" fill="var(--amber-fill)" stroke="none" />
+    <text x="386" y="205" text-anchor="middle" class="t-tag c-amber">One-Click Copy</text>
+
+    <!-- Stroke-only neutral workflow & live URL bar -->
+    <g transform="translate(48, 240)">
+      <rect x="0" y="0" width="406" height="44" rx="12" class="card" />
+      <circle cx="20" cy="22" r="3.5" fill="var(--emerald-solid)" />
+      <text x="34" y="26" class="t-mono-ink">vintlin.com/prompt-box</text>
+      <text x="386" y="26" text-anchor="end" class="t-mono-tag">HOVER · PULL · COPY</text>
+    </g>
   </g>
-  <text x="64" y="232" class="mono" fill="var(--muted)">A static archive for reusable agent craft</text>
+
+  <!-- Right 3D Hairline Showcase Frame -->
+  <g transform="translate(488, 28)">
+    <rect x="0" y="0" width="428" height="284" rx="14" class="card" />
+    <g data-bespoke-figure="prompt-archive-box">
+      <path d="M170.26 135.26L319.55 180.04L244.58 237.63L95.29 192.85Z" class="hl-lo-line" stroke-dasharray="3 3.5" />
+      <path d="M171.46 137.76L314.34 180.61L314.34 123.77L171.46 80.91Z" class="hl-sil" />
+      <path d="M171.46 137.76L100.5 192.27L100.5 135.43L171.46 80.91Z" class="hl-sil" />
+      <path d="M173.53 135.41L305.41 174.97L241.32 224.21L109.43 184.65Z" fill="var(--surface-subtle)" stroke="none" />
+      <path d="M173.53 135.41L305.41 174.97L241.32 224.21L109.43 184.65Z" class="hl-lo-line" />
+      <path d="M173.53 135.41L305.41 174.97L305.41 124.76L173.53 85.2Z" fill="var(--surface-subtle)" stroke="none" />
+      <path d="M173.53 135.41L305.41 174.97L305.41 124.76L173.53 85.2Z" class="hl-lo-line" />
+      <path d="M173.53 135.41L109.43 184.65L109.43 134.44L173.53 85.2Z" fill="var(--surface-subtle)" stroke="none" />
+      <path d="M173.53 135.41L109.43 184.65L109.43 134.44L173.53 85.2Z" class="hl-lo-line" />
+      <path d="M171.46 80.91L314.34 123.77L305.41 124.76L173.53 85.2Z" class="hl-sil" />
+      <path d="M171.46 80.91L173.53 85.2L109.43 134.44L100.5 135.43Z" class="hl-sil" />
+      <path d="M173.53 85.2L305.41 124.76" class="hl-crease" />
+      <path d="M173.53 85.2L109.43 134.44" class="hl-crease" />
+      <path d="M166.01 142.25L166.13 143.41L166.69 144.26L167.69 144.79L290.42 181.6L291.45 181.68L292.11 181.2L292.4 180.16L297.11 117.36L296.93 115.61L296.08 114.34L294.58 113.55L223.14 92.12L222.18 91.64L221.47 90.86L221.03 89.77L219.09 81.98L218.5 80.53L217.56 79.49L216.27 78.85L180.37 68.08L179.04 67.94L177.99 68.38L177.22 69.42L174 76.18L173.6 76.73L173.04 76.96L172.35 76.88L172.09 76.81L171.44 76.75L171.02 77.06L170.84 77.72Z" class="hl-lo-plate" />
+      <path d="M164.98 143.04L165.1 144.21L165.66 145.05L166.66 145.58L289.39 182.39L290.42 182.47L291.08 181.99L291.37 180.95L296.08 118.15L295.9 116.4L295.05 115.13L293.55 114.34L222.11 92.91L221.15 92.43L220.44 91.65L220 90.56L218.06 82.77L217.47 81.32L216.53 80.28L215.24 79.64L179.34 68.87L178.01 68.73L176.96 69.17L176.19 70.21L172.97 76.97L172.57 77.52L172.01 77.75L171.32 77.68L171.06 77.6L170.41 77.55L169.99 77.85L169.81 78.51Z" class="hl-sil" />
+      <path d="M172.47 78.02L172.47 78.02L172.47 78.02L172.47 78.02L176.19 70.21L176.96 69.17L178.01 68.73L179.34 68.87L215.24 79.64L216.53 80.28L217.47 81.32L218.06 82.77L220.46 92.42L220.46 92.42L220.46 92.42L220.46 92.42Z" fill="var(--violet-fill)" stroke="none" opacity="0.75" />
+      <path d="M186.82 76.5L206.97 82.54" class="hl-crease" />
+      <path d="M180.23 89.52L218.69 101.06" class="hl-lo-line" />
+      <path d="M164.98 143.04L165.1 144.21L165.66 145.05L166.66 145.58L289.39 182.39L290.42 182.47L291.08 181.99L291.37 180.95L296.08 118.15L295.9 116.4L295.05 115.13L293.55 114.34L222.11 92.91L221.15 92.43L220.44 91.65L220 90.56L218.06 82.77L217.47 81.32L216.53 80.28L215.24 79.64L179.34 68.87L178.01 68.73L176.96 69.17L176.19 70.21L172.97 76.97L172.57 77.52L172.01 77.75L171.32 77.68L171.06 77.6L170.41 77.55L169.99 77.85L169.81 78.51Z" class="hl-edge-line" />
+      <path d="M155.13 150.6L155.25 151.77L155.81 152.61L156.82 153.14L279.54 189.95L280.58 190.04L281.24 189.55L281.53 188.51L286.36 123.98L286.29 123.24L285.93 122.71L285.3 122.38L285.05 122.3L284.37 121.96L283.88 121.42L283.57 120.66L281.48 112.31L280.9 110.86L279.96 109.82L278.67 109.18L242.77 98.41L241.44 98.27L240.39 98.71L239.62 99.75L236.61 106.06L236.03 106.84L235.25 107.17L234.25 107.07L162.81 85.64L161.26 85.51L160.27 86.23L159.84 87.8Z" class="hl-lo-plate" />
+      <path d="M154.1 151.39L154.22 152.56L154.78 153.41L155.79 153.93L278.51 190.74L279.55 190.83L280.21 190.35L280.5 189.3L285.33 124.77L285.26 124.04L284.9 123.5L284.27 123.17L284.02 123.09L283.34 122.76L282.85 122.21L282.54 121.45L280.45 113.1L279.87 111.65L278.93 110.61L277.64 109.97L241.74 99.2L240.41 99.06L239.36 99.5L238.59 100.54L235.58 106.85L235 107.63L234.22 107.97L233.22 107.86L161.78 86.43L160.23 86.3L159.24 87.03L158.81 88.6Z" class="hl-sil" />
+      <path d="M234.87 108.35L234.87 108.35L234.87 108.35L234.87 108.35L238.59 100.54L239.36 99.5L240.41 99.06L241.74 99.2L277.64 109.97L278.93 110.61L279.87 111.65L280.45 113.1L282.86 122.75L282.86 122.75L282.86 122.75L282.86 122.75Z" fill="var(--emerald-fill)" stroke="none" opacity="0.75" />
+      <path d="M249.22 106.83L269.37 112.87" class="hl-crease" />
+      <path d="M169.35 97.87L207.82 109.41" class="hl-lo-line" />
+      <path d="M154.1 151.39L154.22 152.56L154.78 153.41L155.79 153.93L278.51 190.74L279.55 190.83L280.21 190.35L280.5 189.3L285.33 124.77L285.26 124.04L284.9 123.5L284.27 123.17L284.02 123.09L283.34 122.76L282.85 122.21L282.54 121.45L280.45 113.1L279.87 111.65L278.93 110.61L277.64 109.97L241.74 99.2L240.41 99.06L239.36 99.5L238.59 100.54L235.58 106.85L235 107.63L234.22 107.97L233.22 107.86L161.78 86.43L160.23 86.3L159.24 87.03L158.81 88.6Z" class="hl-edge-line" />
+      <path d="M144.26 117.26L144.38 118.43L144.94 119.28L145.94 119.81L268.67 156.62L269.71 156.7L270.37 156.22L270.65 155.17L275.36 92.38L275.18 90.63L274.34 89.36L272.83 88.57L238.03 78.13L237.06 77.65L236.36 76.86L235.92 75.78L233.97 67.98L233.39 66.54L232.45 65.5L231.16 64.85L195.26 54.09L193.93 53.94L192.88 54.39L192.11 55.43L189.1 61.74L188.52 62.52L187.74 62.85L186.74 62.74L151.94 52.3L150.39 52.18L149.39 52.9L148.97 54.47Z" class="hl-sil" />
+      <path d="M143.23 118.05L143.35 119.22L143.91 120.07L144.91 120.6L267.64 157.41L268.67 157.49L269.34 157.01L269.62 155.96L274.33 93.17L274.15 91.42L273.31 90.15L271.8 89.36L237 78.92L236.03 78.44L235.33 77.65L234.89 76.57L232.94 68.78L232.36 67.33L231.42 66.29L230.13 65.65L194.23 54.88L192.9 54.73L191.85 55.18L191.08 56.22L188.07 62.53L187.49 63.31L186.71 63.64L185.71 63.53L150.91 53.09L149.36 52.97L148.36 53.69L147.93 55.26Z" class="hl-hi-plate" />
+      <path d="M187.36 64.03L187.36 64.03L187.36 64.03L187.36 64.03L191.08 56.22L191.85 55.18L192.9 54.73L194.23 54.88L230.13 65.65L231.42 66.29L232.36 67.33L232.94 68.78L235.35 78.42L235.35 78.42L235.35 78.42L235.35 78.42Z" fill="var(--blue-fill)" stroke="none" opacity="1" />
+      <path d="M201.71 62.5L221.86 68.55" class="hl-hi-line" />
+      <path d="M158.33 66.53L209.62 81.91" class="hl-hi-line" />
+      <path d="M251.41 99.04L263.32 102.61L263.99 93.64L252.09 90.07Z" fill="var(--emerald-fill)" stroke="none" />
+      <path d="M251.41 99.04L263.32 102.61L263.99 93.64L252.09 90.07Z" class="hl-edge-line" />
+      <path d="M254.95 95.51L257.1 98.19L261.06 95.31" class="hl-hi-line" />
+      <path d="M157.66 75.5L262.98 107.09" class="hl-lo-line" />
+      <path d="M157.06 83.48L257.81 113.69" class="hl-edge-line" />
+      <path d="M156.54 90.45L248.12 117.92" class="hl-crease" />
+      <path d="M156.01 97.43L236.61 121.6" class="hl-crease" />
+      <path d="M143.23 118.05L143.35 119.22L143.91 120.07L144.91 120.6L267.64 157.41L268.67 157.49L269.34 157.01L269.62 155.96L274.33 93.17L274.15 91.42L273.31 90.15L271.8 89.36L237 78.92L236.03 78.44L235.33 77.65L234.89 76.57L232.94 68.78L232.36 67.33L231.42 66.29L230.13 65.65L194.23 54.88L192.9 54.73L191.85 55.18L191.08 56.22L188.07 62.53L187.49 63.31L186.71 63.64L185.71 63.53L150.91 53.09L149.36 52.97L148.36 53.69L147.93 55.26Z" class="hl-hi-line" />
+      <path d="M133.38 167.3L133.51 168.47L134.07 169.32L135.07 169.85L257.8 206.66L258.83 206.74L259.49 206.26L259.78 205.21L264.48 142.42L264.3 140.67L263.46 139.4L261.96 138.61L190.52 117.18L189.55 116.7L188.85 115.92L188.41 114.83L186.46 107.04L185.88 105.59L184.94 104.55L183.65 103.91L147.75 93.14L146.42 92.99L145.37 93.44L144.6 94.48L141.38 101.24L140.97 101.78L140.42 102.02L139.73 101.94L139.47 101.87L138.82 101.81L138.4 102.12L138.22 102.78Z" class="hl-lo-plate" />
+      <path d="M132.35 168.1L132.48 169.26L133.04 170.11L134.04 170.64L256.77 207.45L257.8 207.53L258.46 207.05L258.75 206.01L263.45 143.21L263.27 141.46L262.43 140.19L260.93 139.4L189.49 117.97L188.52 117.49L187.82 116.71L187.38 115.62L185.43 107.83L184.85 106.38L183.91 105.34L182.62 104.7L146.72 93.93L145.39 93.79L144.34 94.23L143.57 95.27L140.35 102.03L139.94 102.58L139.39 102.81L138.7 102.73L138.44 102.66L137.79 102.6L137.37 102.91L137.19 103.57Z" class="hl-sil" />
+      <path d="M139.85 103.08L139.85 103.08L139.85 103.08L139.85 103.08L143.57 95.27L144.34 94.23L145.39 93.79L146.72 93.93L182.62 104.7L183.91 105.34L184.85 106.38L185.43 107.83L187.84 117.48L187.84 117.48L187.84 117.48L187.84 117.48Z" fill="var(--amber-fill)" stroke="none" opacity="0.75" />
+      <path d="M154.2 101.55L174.35 107.6" class="hl-crease" />
+      <path d="M147.6 114.58L186.07 126.12" class="hl-lo-line" />
+      <path d="M132.35 168.1L132.48 169.26L133.04 170.11L134.04 170.64L256.77 207.45L257.8 207.53L258.46 207.05L258.75 206.01L263.45 143.21L263.27 141.46L262.43 140.19L260.93 139.4L189.49 117.97L188.52 117.49L187.82 116.71L187.38 115.62L185.43 107.83L184.85 106.38L183.91 105.34L182.62 104.7L146.72 93.93L145.39 93.79L144.34 94.23L143.57 95.27L140.35 102.03L139.94 102.58L139.39 102.81L138.7 102.73L138.44 102.66L137.79 102.6L137.37 102.91L137.19 103.57Z" class="hl-edge-line" />
+      <path d="M123.08 175.22L123.2 176.39L123.76 177.23L124.77 177.76L247.5 214.57L248.53 214.66L249.19 214.17L249.48 213.13L254.31 148.6L254.24 147.86L253.88 147.33L253.25 147L253 146.92L252.32 146.58L251.83 146.04L251.52 145.28L249.43 136.93L248.85 135.48L247.91 134.44L246.62 133.8L210.72 123.03L209.39 122.88L208.34 123.33L207.57 124.37L204.56 130.68L203.98 131.46L203.2 131.79L202.2 131.68L130.76 110.26L129.21 110.13L128.22 110.85L127.79 112.42Z" class="hl-lo-plate" />
+      <path d="M122.05 176.01L122.17 177.18L122.73 178.02L123.74 178.55L246.47 215.36L247.5 215.45L248.16 214.97L248.45 213.92L253.28 149.39L253.21 148.65L252.85 148.12L252.22 147.79L251.97 147.71L251.29 147.38L250.8 146.83L250.49 146.07L248.4 137.72L247.82 136.27L246.88 135.23L245.59 134.59L209.69 123.82L208.36 123.68L207.31 124.12L206.54 125.16L203.53 131.47L202.95 132.25L202.17 132.58L201.17 132.48L129.73 111.05L128.18 110.92L127.19 111.65L126.76 113.21Z" class="hl-sil" />
+      <path d="M217.17 131.45L237.32 137.49" class="hl-crease" />
+      <path d="M137.3 122.49L175.77 134.03" class="hl-lo-line" />
+      <path d="M122.05 176.01L122.17 177.18L122.73 178.02L123.74 178.55L246.47 215.36L247.5 215.45L248.16 214.97L248.45 213.92L253.28 149.39L253.21 148.65L252.85 148.12L252.22 147.79L251.97 147.71L251.29 147.38L250.8 146.83L250.49 146.07L248.4 137.72L247.82 136.27L246.88 135.23L245.59 134.59L209.69 123.82L208.36 123.68L207.31 124.12L206.54 125.16L203.53 131.47L202.95 132.25L202.17 132.58L201.17 132.48L129.73 111.05L128.18 110.92L127.19 111.65L126.76 113.21Z" class="hl-edge-line" />
+      <path d="M314.34 180.61L243.38 235.13L243.38 178.28L314.34 123.77Z" class="hl-sil" />
+      <path d="M314.34 123.77L243.38 178.28L241.32 174L305.41 124.76Z" fill="var(--surface-subtle)" stroke="none" />
+      <path d="M314.34 123.77L243.38 178.28L241.32 174L305.41 124.76Z" class="hl-edge-line" />
+      <path d="M190.25 162.35L189.9 164.65L188.86 166.64L187.17 168.26L184.89 169.45L182.11 170.15L178.95 170.34L175.51 170.01L171.94 169.17L168.36 167.86L164.93 166.13L161.76 164.04L158.98 161.68L156.71 159.13L155.01 156.49L153.97 153.87L153.62 151.36L157.05 148.72L157.41 151.23L158.45 153.85L160.14 156.49L162.42 159.04L165.19 161.4L168.36 163.49L171.8 165.22L175.37 166.53L178.94 167.37L182.38 167.7L185.55 167.51L188.32 166.81L190.6 165.63L192.29 164.01L193.34 162.01L193.69 159.71Z" fill="var(--surface-subtle)" stroke="none" />
+      <path d="M190.25 162.35L189.9 164.65L188.86 166.64L187.17 168.26L184.89 169.45L182.11 170.15L178.95 170.34L175.51 170.01L171.94 169.17L168.36 167.86L164.93 166.13L161.76 164.04L158.98 161.68L156.71 159.13L155.01 156.49L153.97 153.87L153.62 151.36L157.05 148.72L157.41 151.23L158.45 153.85L160.14 156.49L162.42 159.04L165.19 161.4L168.36 163.49L171.8 165.22L175.37 166.53L178.94 167.37L182.38 167.7L185.55 167.51L188.32 166.81L190.6 165.63L192.29 164.01L193.34 162.01L193.69 159.71Z" class="hl-edge-line" />
+      <path d="M100.5 135.43L153.62 151.36L157.05 148.72L109.43 134.44Z" fill="var(--surface-subtle)" stroke="none" />
+      <path d="M100.5 135.43L153.62 151.36L157.05 148.72L109.43 134.44Z" class="hl-edge-line" />
+      <path d="M190.25 162.35L243.38 178.28L241.32 174L193.69 159.71Z" fill="var(--surface-subtle)" stroke="none" />
+      <path d="M190.25 162.35L243.38 178.28L241.32 174L193.69 159.71Z" class="hl-edge-line" />
+      <path d="M100.5 192.27L243.38 235.13L243.38 178.28L190.25 162.35L189.9 164.65L188.86 166.64L187.17 168.26L184.89 169.45L182.11 170.15L178.95 170.34L175.51 170.01L171.94 169.17L168.36 167.86L164.93 166.13L161.76 164.04L158.98 161.68L156.71 159.13L155.01 156.49L153.97 153.87L153.62 151.36L100.5 135.43Z" class="hl-sil" />
+      <path d="M193.69 159.71L193.34 162.01L192.29 164.01L190.6 165.63L188.32 166.81L185.55 167.51L182.38 167.7L178.94 167.37L175.37 166.53L171.8 165.22L168.36 163.49L165.19 161.4L162.42 159.04L160.14 156.49L158.45 153.85L157.41 151.23L157.05 148.72" class="hl-crease" />
+      <path d="M243.38 235.13L243.38 178.28" class="hl-edge-line" />
+      <path d="M100.5 192.27L100.5 135.43" class="hl-edge-line" />
+      <path d="M138.97 190.55L204.91 210.33L204.91 189.48L138.97 169.7Z" fill="var(--surface-subtle)" stroke="none" />
+      <path d="M138.97 190.55L204.91 210.33L204.91 189.48L138.97 169.7Z" class="hl-edge-line" />
+      <path d="M143.09 188.94L200.79 206.25L200.79 191.09L143.09 173.78Z" class="hl-sil" />
+      <path d="M153.62 182.15L190.25 193.14" class="hl-edge-line" />
+      <path d="M160.03 189.29L183.84 196.43" class="hl-lo-line" />
+      <circle cx="141.07" cy="180.76" r="1.25" fill="var(--hl-edge)" />
+      <circle cx="202.8" cy="199.27" r="1.25" fill="var(--hl-edge)" />
+      <path d="M323.73 187.1L259.63 236.34" class="hl-lo-line" />
+      <ellipse cx="290.54" cy="212.6" rx="4.2" ry="2.2" class="hl-plate" />
+      <ellipse cx="290.54" cy="212.6" rx="1.9" ry="1" class="c-blue" />
+    </g>
+    <text x="20" y="266" class="t-mono-tag">HAIRLINE CARD BOX · PULL-OUT VIEW</text>
+    <text x="408" y="266" text-anchor="end" class="t-mono-tag">LIGHT / DARK</text>
+  </g>
 </svg>
